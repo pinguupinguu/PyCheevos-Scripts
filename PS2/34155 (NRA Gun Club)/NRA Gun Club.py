@@ -165,9 +165,70 @@ ach.add_alt(
 )
 set.add_achievement(ach)
 ach = Achievement(
-    "Darts Golf",
-    ""
+    "Darts Golf Hole in Ones",
+    "Get a hole in one on all eighteen courses!",
+    points=10
 )
+logic = []
+logic.extend(
+    [
+        pause_if(check_in_menu),
+        pause_if(player_count != 1),
+        and_next(shots_taken == 0),
+        sub_source(points),
+        reset_if(current_frame != 1),
+        and_next(current_subevent == ChallengeSubEvent.DARTS_GOLF),
+        and_next(current_frame == 1),
+        and_next(shots_taken.delta() == 0),
+        (shots_taken == 3).with_hits(1),
+        trigger(game_state.delta() == GameState.INIT_RESULTS),
+        trigger(game_state == GameState.RESULTS)
+    ]
+)
+set.add_achievement(ach.add_core(logic))
+bowling_values = {
+    0:{"Name":"125 Points", "Target":125, "Points":10},
+    1:{"Name":"250 Points", "Target":250, "Points":25}
+}
+for framechallenge in bowling_values.values():
+    ach = Achievement(
+        framechallenge["Name"],
+        f"Score {framechallenge["Target"]} points in the Bowling minigame",
+        points=framechallenge["Points"]
+    )
+    logic = []
+    logic.extend(
+        [
+            check_in_game,
+            player_count == 1,
+            current_subevent == ChallengeSubEvent.BOWLING,
+            bowling_last_score.delta() < framechallenge["Target"],
+            bowling_last_score >= framechallenge["Target"]
+        ]
+    )
+    set.add_achievement(ach.add_core(logic))
+gallery_values = {
+    0:{"Name":"750 Points", "Target":750, "Points":5},
+    1:{"Name":"1500 Points", "Target":1500, "Points":10}
+}
+for shooting in gallery_values.values():
+    ach = Achievement(
+        f"Shooting Gallery {shooting["Name"]}",
+        f"Score {shooting["Target"]} points in the Shooting Gallery",
+        points=shooting["Points"]
+    )
+    logic = []
+    logic.extend(
+        [
+            check_in_game,
+            player_count == 1,
+            current_subevent == ChallengeSubEvent.SHOOTING_GALLERY,
+            points.delta() < shooting["Target"],
+            points >= shooting["Target"]
+        ]
+    )
+    set.add_achievement(ach.add_core(logic))
+
 
 
 dolphinPath = Path("E:\\Dolphin-x64\\RACache\\Data")

@@ -22,6 +22,7 @@ ptr_gun_zoom = ptr_game_data >> dword(0x164) >> dword(0x08) >> dword(0x0c) >> dw
 boolean_gun_zoom =  ptr_gun_zoom >> dword(0x10)
 darts_golf_last_shot = ptr_game_data >> dword(0x2c0)
 current_frame = ptr_game_data >> dword(0x264)
+bowling_last_score = ptr_game_data >> dword(0x1f0) >> dword(0x0) >> dword(0xe4)
 class GameState(IntEnum):
     LOADING = 0x00
     IN_GAME = 0x01
@@ -38,9 +39,13 @@ class GameState(IntEnum):
     INIT_RESULTS = 0x0c
     RESULTS = 0x0d
     UPDATE_MEDAL = 0x0f
+    PASS_SHOT = 0x1B
 
 class ChallengeSubEvent(IntEnum):
     DARTS_ATC = 0x1A
+    DARTS_GOLF = 0x1D
+    BOWLING = 0x1F
+    SHOOTING_GALLERY = 0x21
 
 '''
    
