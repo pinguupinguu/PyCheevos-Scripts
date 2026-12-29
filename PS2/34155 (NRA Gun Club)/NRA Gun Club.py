@@ -28,16 +28,16 @@ sub_events = {
     0x0E: {"Name": "Practical Tactical Short", "ID": 0x0E, "Points":5},
     0x0F: {"Name": "Practical Tactical Medium", "ID": 0x0F, "Points":10},
     0x10: {"Name": "Practical Tactical Long", "ID": 0x10, "Points":25},
-    0x11: {"Name": "Trap Singles", "ID": 0x11},
-    0x12: {"Name": "Trap Doubles", "ID": 0x12},
-    0x13: {"Name": "Trap Championship", "ID": 0x13},
-    0x14: {"Name": "Skeet Singles", "ID": 0x14},
-    0x15: {"Name": "Skeet Doubles", "ID": 0x15},
-    0x16: {"Name": "Skeet Championship", "ID": 0x16}
+    0x11: {"Name": "Trap Singles", "ID": 0x11, "Points":5},
+    0x12: {"Name": "Trap Doubles", "ID": 0x12, "Points":10},
+    0x13: {"Name": "Trap Championship", "ID": 0x13, "Points":25},
+    0x14: {"Name": "Skeet Singles", "ID": 0x14, "Points":5},
+    0x15: {"Name": "Skeet Doubles", "ID": 0x15, "Points":10},
+    0x16: {"Name": "Skeet Championship", "ID": 0x16, "Points":25}
 }
 
 # Generate Certification Progression
-for i in range(0x11):
+for i in range(0x17):
     event = sub_events[i]
     ach = Achievement(
         event["Name"],
@@ -120,7 +120,7 @@ for game in dart_modes.values():
 ach = Achievement(
     "Rocking Around the Clock",
     "Complete a game of Darts: ATC",
-    points=5
+    points=10
 )
 logic = []
 logic.extend(
@@ -166,7 +166,7 @@ ach.add_alt(
 set.add_achievement(ach)
 ach = Achievement(
     "Darts Golf Hole in Ones",
-    "Get a hole in one on all eighteen courses!",
+    "Score a perfect game by hitting 18 hole-in-ones in the \"Darts - Golf\" minigame",
     points=10
 )
 logic = []
@@ -207,9 +207,63 @@ for framechallenge in bowling_values.values():
         ]
     )
     set.add_achievement(ach.add_core(logic))
+ach = Achievement(
+    "Clay Pigeon Clear",
+    "Complete a game of \"Clay Pigeon Toss\" on a ten round attempt.",
+    points=10
+)
+logic = []
+logic.extend(
+    [
+        check_in_game,
+        player_count == 1,
+        current_subevent == ChallengeSubEvent.PIGEON_TOSS,
+        pigeontoss_selected_rounds == 0x8,
+        game_state.delta() == GameState.INIT_RESULTS,
+        game_state == GameState.RESULTS
+    ]
+)
+set.add_achievement(ach.add_core(logic))
+ach = Achievement(
+    "Clay Pigeon Pro",
+    "On an eight clay pigeon attempt, complete a game of \"Clay Pigeon Toss\" without missing a single pigeon.",
+    points=25,
+    id=664436
+)
+logic = []
+logic.extend(
+    [
+        pause_if(check_in_menu),
+        pause_if(player_count != 1),
+        pause_if(current_subevent != ChallengeSubEvent.PIGEON_TOSS),
+        and_next(game_state != byte(0x4).delta()),
+        reset_if(game_state == GameState.LOADING),
+        and_next(game_state.delta() == GameState.GUN_LOAD),
+        and_next(game_state == GameState.ROUND_NEXT_LOAD),
+        sub_source(points),
+        reset_next_if(pigeontoss_current_round != 0),
+        and_next(game_state.delta() == GameState.SELECT_PIGEONS),
+        and_next(game_state == GameState.MATCH_RULES),
+        (pigeontoss_selected_rounds == 8).with_hits(1),
+        trigger(game_state.delta() == GameState.INIT_RESULTS),
+        trigger(game_state == GameState.RESULTS),
+    ]
+)
+ach.add_core(logic)
+logic = []
+logic.extend(
+    [
+        and_next(ptr_game_data.delta() != 0),
+        reset_if(check_in_menu)
+    ]
+)
+ach.add_alt(logic)
+set.add_achievement(ach)
+
+
 gallery_values = {
-    0:{"Name":"750 Points", "Target":750, "Points":5},
-    1:{"Name":"1500 Points", "Target":1500, "Points":10}
+    0:{"Name":"500 Points", "Target":500, "Points":5},
+    1:{"Name":"1000 Points", "Target":1000, "Points":10}
 }
 for shooting in gallery_values.values():
     ach = Achievement(

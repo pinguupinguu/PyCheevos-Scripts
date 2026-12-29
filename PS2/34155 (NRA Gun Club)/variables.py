@@ -23,6 +23,10 @@ boolean_gun_zoom =  ptr_gun_zoom >> dword(0x10)
 darts_golf_last_shot = ptr_game_data >> dword(0x2c0)
 current_frame = ptr_game_data >> dword(0x264)
 bowling_last_score = ptr_game_data >> dword(0x1f0) >> dword(0x0) >> dword(0xe4)
+ptr_pigeon_toss = ptr_game_data >> dword(0x1f4) >> dword(0x0)
+pigeontoss_selected_rounds = ptr_pigeon_toss >> dword(0x0)
+pigeontoss_current_round = ptr_pigeon_toss >> dword(0x8)
+pigeontoss_attempt_count = ptr_pigeon_toss >> dword(0xc)
 class GameState(IntEnum):
     LOADING = 0x00
     IN_GAME = 0x01
@@ -39,13 +43,16 @@ class GameState(IntEnum):
     INIT_RESULTS = 0x0c
     RESULTS = 0x0d
     UPDATE_MEDAL = 0x0f
-    PASS_SHOT = 0x1B
+    PASS_SHOT = 0x1b
+    SELECT_PIGEONS = 0x1f
 
 class ChallengeSubEvent(IntEnum):
     DARTS_ATC = 0x1A
     DARTS_GOLF = 0x1D
     BOWLING = 0x1F
+    PIGEON_TOSS = 0x20
     SHOOTING_GALLERY = 0x21
+    
 
 '''
    
