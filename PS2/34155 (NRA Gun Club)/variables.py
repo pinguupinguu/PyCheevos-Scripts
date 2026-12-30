@@ -2,17 +2,16 @@ from pycheevos.core.helpers import *
 from pycheevos.core.constants import *
 from pycheevos.core.condition import Condition
 from enum import IntEnum
-
 #Pointer Base Addresses
 ptr_game_manager = dword(0x00599e98)
 ptr_certification_data = dword(0x0060d6b0)
 ptr_player_info = dword(0x005db240)
-
 # Misc
 ptr_game_data = ptr_game_manager >> dword(0x2c)
 check_in_menu = ptr_game_data == 0
 check_in_game = ptr_game_data != 0
 game_state = ptr_game_data >> byte(0x4)
+timer = ptr_game_data >> float32(0x18)
 current_subevent = ptr_game_data >> byte(0x5)
 player_count = ptr_player_info >> dword(0x4)
 shots_taken = ptr_game_data >> dword(0xc)
@@ -45,23 +44,9 @@ class GameState(IntEnum):
     UPDATE_MEDAL = 0x0f
     PASS_SHOT = 0x1b
     SELECT_PIGEONS = 0x1f
-
 class ChallengeSubEvent(IntEnum):
     DARTS_ATC = 0x1A
     DARTS_GOLF = 0x1D
     BOWLING = 0x1F
     PIGEON_TOSS = 0x20
     SHOOTING_GALLERY = 0x21
-    
-
-'''
-   
-    0x1A: {"Name": "Darts ATC", "ID": 0x1A},
-    0x1B: {"Name": "Darts Cricket", "ID": 0x1B},
-    0x1C: {"Name": "Darts Baseball", "ID": 0x1C},
-    0x1D: {"Name": "Darts Golf", "ID": 0x1D},
-    0x1E: {"Name": "Darts TicTacToe", "ID": 0x1E},
-    0x1F: {"Name": "Bowling", "ID": 0x1F},
-    0x20: {"Name": "Clay Pigeon Toss", "ID": 0x20},
-    0x21: {"Name": "Shooting Gallery", "ID": 0x21}
-'''

@@ -5,48 +5,47 @@ from pycheevos.models.set import AchievementSet
 from pycheevos.models.achievement import Achievement
 from pathlib import Path
 from variables import *
-
+from leaderboards import *
 set = AchievementSet(game_id=34155, title="NRA Gun Club")
 platform = "PS2"
-
 #Completion Flag Offset = ID * 0x20
 sub_events = {
-    0x00: {"Name": "Plinking Short", "ID": 0x00, "Points":5},
-    0x01: {"Name": "Plinking Medium", "ID": 0x01, "Points":5},
-    0x02: {"Name": "Plinking Long", "ID": 0x02, "Points":10},
-    0x03: {"Name": "Plinking Shotgun", "ID": 0x03, "Points":10},
-    0x04: {"Name": "Plinking Multi", "ID": 0x04, "Points":25},
-    0x05: {"Name": "Bullseye Pistol Short", "ID": 0x05, "Points":5},
-    0x06: {"Name": "Bullseye Pistol Medium", "ID": 0x06, "Points":10},
-    0x07: {"Name": "Bullseye Pistol Long", "ID": 0x07, "Points":10},
-    0x08: {"Name": "Bullseye Rifle Short", "ID": 0x08, "Points":5},
-    0x09: {"Name": "Bullseye Rifle Medium", "ID": 0x09, "Points":5},
-    0x0A: {"Name": "Bullseye Rifle Long", "ID": 0x0A, "Points":5},
-    0x0B: {"Name": "Practical Conventional Short", "ID": 0x0B, "Points":5},
-    0x0C: {"Name": "Practical Conventional Medium", "ID": 0x0C, "Points":10},
-    0x0D: {"Name": "Practical Conventional Long", "ID": 0x0D, "Points":25},
-    0x0E: {"Name": "Practical Tactical Short", "ID": 0x0E, "Points":5},
-    0x0F: {"Name": "Practical Tactical Medium", "ID": 0x0F, "Points":10},
-    0x10: {"Name": "Practical Tactical Long", "ID": 0x10, "Points":25},
-    0x11: {"Name": "Trap Singles", "ID": 0x11, "Points":5},
-    0x12: {"Name": "Trap Doubles", "ID": 0x12, "Points":10},
-    0x13: {"Name": "Trap Championship", "ID": 0x13, "Points":25},
-    0x14: {"Name": "Skeet Singles", "ID": 0x14, "Points":5},
-    0x15: {"Name": "Skeet Doubles", "ID": 0x15, "Points":10},
-    0x16: {"Name": "Skeet Championship", "ID": 0x16, "Points":25}
+    0x00: {"Title":"Home on the Short Range", "Name": "Plinking Short", "ID": 0x00, "Points":5, "AchID":664403},
+    0x01: {"Title":"People Ought to be Armed and Disciplined", "Name": "Plinking Medium", "ID": 0x01, "Points":5, "AchID":664404},
+    0x02: {"Title":"I Prefer Dangerous Freedom", "Name": "Plinking Long", "ID": 0x02, "Points":10, "AchID":664405},
+    0x03: {"Title":"The Great Object is, That Every Man be Armed", "Name": "Plinking Shotgun", "ID": 0x03, "Points":10, "AchID":664406},
+    0x04: {"Title":"Today, We Need a Nation of Minute Men", "Name": "Plinking Multi", "ID": 0x04, "Points":25, "AchID":664407},
+    0x05: {"Title":"The Pistol is the Soul of a Soldier", "Name": "Bullseye Pistol Short", "ID": 0x05, "Points":5, "AchID":664408},
+    0x06: {"Title":"The Best Defense is a Good Offense", "Name": "Bullseye Pistol Medium", "ID": 0x06, "Points":10, "AchID":664409},
+    0x07: {"Title":"I'm Violent to Defend Myself", "Name": "Bullseye Pistol Long", "ID": 0x07, "Points":10, "AchID":664410},
+    0x08: {"Title":"One Cannot Resist Aggression Without Equal Force", "Name": "Bullseye Rifle Short", "ID": 0x08, "Points":5, "AchID":664411},
+    0x09: {"Title":"Liberty Is Our Legacy", "Name": "Bullseye Rifle Medium", "ID": 0x09, "Points":5, "AchID":664412},
+    0x0A: {"Title":"Respect Every Round", "Name": "Bullseye Rifle Long", "ID": 0x0A, "Points":5, "AchID":664413},
+    0x0B: {"Title":"The Spirit of 1776 Lives On", "Name": "Practical Conventional Short", "ID": 0x0B, "Points":5, "AchID":664414},
+    0x0C: {"Title":"Training Builds Confidence", "Name": "Practical Conventional Medium", "ID": 0x0C, "Points":10, "AchID":664415},
+    0x0D: {"Title":"Steel and Stripes", "Name": "Practical Conventional Long", "ID": 0x0D, "Points":25, "AchID":664416},
+    0x0E: {"Title":"Precision Meets Patriotism", "Name": "Practical Tactical Short", "ID": 0x0E, "Points":5, "AchID":664417},
+    0x0F: {"Title":"Patriot Pride", "Name": "Practical Tactical Medium", "ID": 0x0F, "Points":10, "AchID":664418},
+    0x10: {"Title":"Liberty Prevails", "Name": "Practical Tactical Long", "ID": 0x10, "Points":25, "AchID":664419},
+    0x11: {"Title":"Shooting is More Than Just Eye-Hand Coordination", "Name": "Trap Singles", "ID": 0x11, "Points":5, "AchID":664670},
+    0x12: {"Title":"The Way I Shot, Gives Me Happiness", "Name": "Trap Doubles", "ID": 0x12, "Points":10, "AchID":664671},
+    0x13: {"Title":"Big Shots Are Little Shots Who Keep Shooting", "Name": "Trap Championship", "ID": 0x13, "Points":25, "AchID":664672},
+    0x14: {"Title":"Pull!", "Name": "Skeet Singles", "ID": 0x14, "Points":5, "AchID":664673},
+    0x15: {"Title":"Pull! Pull!", "Name": "Skeet Doubles", "ID": 0x15, "Points":10, "AchID":664674},
+    0x16: {"Title":"Pulling Outta Competition", "Name": "Skeet Championship", "ID": 0x16, "Points":25, "AchID":664675}
 }
-
 # Generate Certification Progression
 for i in range(0x17):
     event = sub_events[i]
     ach = Achievement(
-        event["Name"],
+        event["Title"],
         "Obtain certification in the \"" + event["Name"] + "\" event.",
         event["Points"],
-        type = AchievementType.PROGRESSION
+        type = AchievementType.PROGRESSION,
+        id=event["AchID"]
+        
     )
     logic = []
-    print(event["Name"])
     logic.extend(
         [
             check_in_game,
@@ -57,31 +56,26 @@ for i in range(0x17):
         ]
     )
     ach.add_core(logic)
-    set.add_achievement(ach)    
-    
-    
-
+    set.add_achievement(ach)
 gold_medal_data = {
-    0:{"Name":"Plinking", "FlagOffset":0x4f8, "Points":10},
-    1:{"Name":"Bullseye Pistol", "FlagOffset":0x68c, "Points":10},
-    2:{"Name":"Bullseye Rifle", "FlagOffset":0x6a8,  "Points":10},
-    3:{"Name":"Trap", "FlagOffset":0x6c4, "Points":10},
-    4:{"Name":"Skeet", "FlagOffset":0x6e0, "Points":10},
-    5:{"Name":"Practical Conventional", "FlagOffset":0x718, "Points":10},
-    6:{"Name":"Practical Tactical", "FlagOffset":0x6fc, "Points":10}
+    0:{"Title":"Champion of Plinking", "Name":"Plinking", "FlagOffset":0x4f8, "Points":10, "AchID":664420},
+    1:{"Title":"One-Handed Success", "Name":"Bullseye Pistol", "FlagOffset":0x68c, "Points":10, "AchID":664421},
+    2:{"Title":"Scoped In", "Name":"Bullseye Rifle", "FlagOffset":0x6a8,  "Points":10, "AchID":664422},
+    3:{"Title":"Master of the House", "Name":"Trap", "FlagOffset":0x6c4, "Points":10, "AchID":664423},
+    4:{"Title":"Double House Cleaner", "Name":"Skeet", "FlagOffset":0x6e0, "Points":10, "AchID":664424},
+    5:{"Title":"A Convenient Medal Reward", "Name":"Practical Conventional", "FlagOffset":0x718, "Points":10, "AchID":664425},
+    6:{"Title":"Realistic", "Name":"Practical Tactical", "FlagOffset":0x6fc, "Points":10, "AchID":664426}
 }
-
 for medal in gold_medal_data.values():
     rank_offset = medal["FlagOffset"] + (4 if medal["Name"] == "Plinking" else 8)
     rank_location = ptr_certification_data >> dword(rank_offset)
     medal_offset_delta = dword(rank_offset).delta()
     ach = Achievement(
-        medal["Name"],
+        medal["Title"],
         "Achieve a gold medal for the \"" + medal["Name"] + "\" category!",
-        points=medal["Points"]
+        points=medal["Points"],
+        id=medal["AchID"]
     )
-    print("Achieve a gold medal for the \"" + medal["Name"] + "\" category!")
-    logic = []
     logic.extend (
         [
             check_in_game,
@@ -94,15 +88,16 @@ for medal in gold_medal_data.values():
     ach.add_core(logic)
     set.add_achievement(ach)
 dart_modes = {
-    0x17: {"Name": "Darts 301", "ID": 0x17, "Points":5},
-    0x18: {"Name": "Darts 501", "ID": 0x18, "Points":10},
-    0x19: {"Name": "Darts 701", "ID": 0x19, "Points":25}
+    0x17: {"Title":"A Gun a Day Keeps the Doctor Away", "Name": "\"Darts 301\"", "ID": 0x17, "Points":5, "AchID":664427},
+    0x18: {"Title":"Shooting Your Shot", "Name": "\"Darts 501\"", "ID": 0x18, "Points":10, "AchID":664428},
+    0x19: {"Title":"Leonard Gates' Final Challenge", "Name": "\"Darts 701\"", "ID": 0x19, "Points":25, "AchID":664429}
 }
 for game in dart_modes.values():
     ach = Achievement(
-        game["Name"],
+        game["Title"],
         "Complete a game of " + game["Name"],
-        points=game["Points"]
+        points=game["Points"],
+        id=game["AchID"]
     )
     logic = []
     logic.extend(
@@ -119,8 +114,9 @@ for game in dart_modes.values():
     set.add_achievement(ach)
 ach = Achievement(
     "Rocking Around the Clock",
-    "Complete a game of Darts: ATC",
-    points=10
+    "Complete a game of \"Darts: ATC\"",
+    points=10,
+    id=664430
 )
 logic = []
 logic.extend(
@@ -135,9 +131,10 @@ logic.extend(
 ach.add_core(logic)
 set.add_achievement(ach)
 ach = Achievement(
-    "Darts ATC No Misses",
+    "Hickory, Dickory Dock, the Bullet Ran Up the Clock",
     "Complete a game of Darts: ATC without zooming in and missing a single shot",
-    points=10
+    points=10,
+    id=664431
 )
 logic = []
 logic.extend(
@@ -165,9 +162,10 @@ ach.add_alt(
 )
 set.add_achievement(ach)
 ach = Achievement(
-    "Darts Golf Hole in Ones",
+    "Tiger Woods' New Course",
     "Score a perfect game by hitting 18 hole-in-ones in the \"Darts - Golf\" minigame",
-    points=10
+    points=10,
+    id=664432
 )
 logic = []
 logic.extend(
@@ -187,14 +185,15 @@ logic.extend(
 )
 set.add_achievement(ach.add_core(logic))
 bowling_values = {
-    0:{"Name":"125 Points", "Target":125, "Points":10},
-    1:{"Name":"250 Points", "Target":250, "Points":25}
+    0:{"Name":"PBA Tour's All New Course", "Target":125, "Points":10, "AchID":664433},
+    1:{"Name":"Belmonte's Bowling Bonanza", "Target":250, "Points":25, "AchID":664434}
 }
 for framechallenge in bowling_values.values():
     ach = Achievement(
         framechallenge["Name"],
-        f"Score {framechallenge["Target"]} points in the Bowling minigame",
-        points=framechallenge["Points"]
+        f"Score {framechallenge["Target"]} or more points in the Bowling minigame",
+        points=framechallenge["Points"],
+        id=framechallenge["AchID"]
     )
     logic = []
     logic.extend(
@@ -208,9 +207,10 @@ for framechallenge in bowling_values.values():
     )
     set.add_achievement(ach.add_core(logic))
 ach = Achievement(
-    "Clay Pigeon Clear",
+    "Ten Times a Charm",
     "Complete a game of \"Clay Pigeon Toss\" on a ten round attempt.",
-    points=10
+    points=10,
+    id=664435
 )
 logic = []
 logic.extend(
@@ -259,17 +259,16 @@ logic.extend(
 )
 ach.add_alt(logic)
 set.add_achievement(ach)
-
-
 gallery_values = {
-    0:{"Name":"500 Points", "Target":500, "Points":5},
-    1:{"Name":"1000 Points", "Target":1000, "Points":10}
+    0:{"Title":"Finally, An Appropriate Source of Minigame Play!", "Amount":"500", "Target":500, "Points":5, "AchID":664437},
+    1:{"Title":"Carnival Practice!", "Amount":"1,000", "Target":1000, "Points":10, "AchID":664438}
 }
 for shooting in gallery_values.values():
     ach = Achievement(
-        f"Shooting Gallery {shooting["Name"]}",
-        f"Score {shooting["Target"]} points in the Shooting Gallery",
-        points=shooting["Points"]
+        shooting["Title"],
+        f"Score {shooting["Amount"]} or more points in the Shooting Gallery",
+        points=shooting["Points"],
+        id=shooting["AchID"]
     )
     logic = []
     logic.extend(
@@ -282,14 +281,11 @@ for shooting in gallery_values.values():
         ]
     )
     set.add_achievement(ach.add_core(logic))
-
-
-
+set.add_leaderboard(get_leaderboards())
 dolphinPath = Path("E:\\Dolphin-x64\\RACache\\Data")
 pcsx2Path = Path("D:\\RA\\PCSX2\\RACache\\Data")
 laptopPath = Path("D:\\RetroAchievements\\RALibretro\\RACache\\Data")
 pcPath = Path("D:\\Games\\Emulation\\RetroAchievements\\RALibretro\\RACache\\Data")
-
 match platform:
     case "Wii":
         if dolphinPath.exists():
@@ -304,4 +300,3 @@ match platform:
             set.save(pcPath)
         else:
             set.save()
- 
