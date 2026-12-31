@@ -218,7 +218,7 @@ logic.extend(
         check_in_game,
         player_count == 1,
         current_subevent == ChallengeSubEvent.PIGEON_TOSS,
-        pigeontoss_selected_rounds == 0x8,
+        pigeontoss_selected_rounds == 0xa,
         game_state.delta() == GameState.INIT_RESULTS,
         game_state == GameState.RESULTS
     ]
