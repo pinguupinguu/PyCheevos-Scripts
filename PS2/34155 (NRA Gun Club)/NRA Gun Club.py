@@ -58,14 +58,15 @@ for i in range(0x17):
     ach.add_core(logic)
     set.add_achievement(ach)
 gold_medal_data = {
-    0:{"Title":"Champion of Plinking", "Name":"Plinking", "FlagOffset":0x4f8, "Points":10, "AchID":664420},
-    1:{"Title":"One-Handed Success", "Name":"Bullseye Pistol", "FlagOffset":0x68c, "Points":10, "AchID":664421},
-    2:{"Title":"Scoped In", "Name":"Bullseye Rifle", "FlagOffset":0x6a8,  "Points":10, "AchID":664422},
-    3:{"Title":"Master of the House", "Name":"Trap", "FlagOffset":0x6c4, "Points":10, "AchID":664423},
-    4:{"Title":"Double House Cleaner", "Name":"Skeet", "FlagOffset":0x6e0, "Points":10, "AchID":664424},
-    5:{"Title":"A Convenient Medal Reward", "Name":"Practical Conventional", "FlagOffset":0x718, "Points":10, "AchID":664425},
-    6:{"Title":"Realistic", "Name":"Practical Tactical", "FlagOffset":0x6fc, "Points":10, "AchID":664426}
+    0:{"Title":"Champion of Plinking", "Name":"Plinking", "FlagOffset":0x4f8, "Points":10, "AchID":664420, "Badge":"759063"},
+    1:{"Title":"One-Handed Success", "Name":"Bullseye Pistol", "FlagOffset":0x68c, "Points":10, "AchID":664421, "Badge":"759064"},
+    2:{"Title":"Scoped In", "Name":"Bullseye Rifle", "FlagOffset":0x6a8,  "Points":10, "AchID":664422, "Badge":"759065"},
+    3:{"Title":"Master of the House", "Name":"Trap", "FlagOffset":0x6c4, "Points":10, "AchID":664423, "Badge":"759066"},
+    4:{"Title":"Double House Cleaner", "Name":"Skeet", "FlagOffset":0x6e0, "Points":10, "AchID":664424, "Badge":"759067"},
+    5:{"Title":"A Convenient Medal Reward", "Name":"Practical Conventional", "FlagOffset":0x718, "Points":10, "AchID":664425, "Badge":"759068"},
+    6:{"Title":"Realistic", "Name":"Practical Tactical", "FlagOffset":0x6fc, "Points":10, "AchID":664426, "Badge":"759069"}
 }
+
 for medal in gold_medal_data.values():
     rank_offset = medal["FlagOffset"] + (4 if medal["Name"] == "Plinking" else 8)
     rank_location = ptr_certification_data >> dword(rank_offset)
@@ -74,11 +75,13 @@ for medal in gold_medal_data.values():
         medal["Title"],
         "Achieve a gold medal for the \"" + medal["Name"] + "\" category!",
         points=medal["Points"],
-        id=medal["AchID"]
+        id=medal["AchID"],
+        badge=medal["Badge"]
     )
+    logic = []
     logic.extend (
         [
-            check_in_game,
+            save_check,
             player_count == 1,
             ptr_certification_data >> byte(medal["FlagOffset"]) == 1,
             rank_location != medal_offset_delta,

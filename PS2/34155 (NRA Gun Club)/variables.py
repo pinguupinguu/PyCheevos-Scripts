@@ -10,6 +10,7 @@ ptr_player_info = dword(0x005db240)
 ptr_game_data = ptr_game_manager >> dword(0x2c)
 check_in_menu = ptr_game_data == 0
 check_in_game = ptr_game_data != 0
+save_check = ptr_certification_data >> byte(0x0).delta() == 1
 game_state = ptr_game_data >> byte(0x4)
 timer = ptr_game_data >> float32(0x18)
 current_subevent = ptr_game_data >> byte(0x5)
