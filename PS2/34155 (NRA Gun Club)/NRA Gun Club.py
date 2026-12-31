@@ -228,7 +228,8 @@ ach = Achievement(
     "Clay Pigeon Pro",
     "On an eight clay pigeon attempt, complete a game of \"Clay Pigeon Toss\" without missing a single pigeon.",
     points=25,
-    id=664436
+    id=664436,
+    badge="759079"
 )
 logic = []
 logic.extend(
@@ -236,8 +237,8 @@ logic.extend(
         pause_if(check_in_menu),
         pause_if(player_count != 1),
         pause_if(current_subevent != ChallengeSubEvent.PIGEON_TOSS),
-        and_next(game_state != byte(0x4).delta()),
-        reset_if(game_state == GameState.LOADING),
+        and_next(ptr_pigeon_toss_root != dword(0x1f4).delta()),
+        reset_if(ptr_pigeon_toss_root == 0),
         and_next(game_state.delta() == GameState.GUN_LOAD),
         and_next(game_state == GameState.ROUND_NEXT_LOAD),
         sub_source(points),
